@@ -1,0 +1,24 @@
+[Unit]
+Description=Twilight Streamlit quant dashboard
+After=network-online.target twilight-pg-bridge.service
+Wants=twilight-pg-bridge.service
+
+[Service]
+Type=simple
+User=twilight
+Group=twilight
+WorkingDirectory=/opt/twilight
+EnvironmentFile=-/etc/twilight/twilight.env
+Environment=PYTHONUNBUFFERED=1
+Environment=STREAMLIT_SERVER_GATHER_USAGE_STATS=false
+ExecStart=/opt/twilight/.venv/bin/twilight dashboard
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/twilight
+
+[Install]
+WantedBy=multi-user.target

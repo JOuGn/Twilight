@@ -1,0 +1,10 @@
+[Unit]
+Description=Twilight daily ServerChan notification at 08:00 Asia/Shanghai
+
+[Timer]
+OnCalendar=*-*-* 08:00:00 Asia/Shanghai
+Persistent=true
+Unit=twilight-notify.service
+
+[Install]
+WantedBy=timers.target

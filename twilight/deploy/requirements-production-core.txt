@@ -1,0 +1,17 @@
+# Production vertical slice only. Versions copied from uv.lock.
+# Qlib/MLflow and the modeling stack are installed by `uv sync --frozen` later.
+alembic==1.18.5
+baostock==0.9.4
+loguru==0.7.3
+pandas==3.0.6
+plotly==6.9.0
+polars==1.43.1
+psycopg==3.3.9
+psycopg-binary==3.3.9
+psycopg-pool==3.3.3
+pydantic-settings==2.14.2
+pyyaml==6.0.3
+rich==15.0.0
+sqlalchemy==2.0.51
+streamlit==1.60.0
+typer==0.27.0

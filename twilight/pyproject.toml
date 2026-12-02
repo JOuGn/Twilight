@@ -1,0 +1,65 @@
+[project]
+name = "twilight"
+version = "0.1.0"
+description = "A股量化研究系统：因子研究 + 统计套利 + Barra风控 + 组合优化"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyqlib",
+    "polars>=1.0",
+    "numpy",
+    "pandas",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "lightgbm",
+    "matplotlib",
+    "typer>=0.12",
+    "rich",
+    "pydantic-settings",
+    "pyyaml",
+    "loguru",
+    "streamlit",
+    "plotly",
+    "pyportfolioopt",
+    # qlib.init() 会强制 import mlflow；钉 3.x 因为 2.x 会把 pandas/pyarrow 拖回旧版
+    "mlflow>=3,<4",
+    "baostock>=0.9.4",
+    "psycopg[binary,pool]>=3.2",
+    "alembic>=1.18.5",
+    "sqlalchemy>=2.0.51",
+]
+
+[project.scripts]
+twilight = "twilight.main:app"
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pyright",
+    "pytest",
+    "pytest-cov",
+    "hypothesis",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["N806"]  # 量化代码中 numpy 矩阵惯例用大写（X, B, F, D）
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+include = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

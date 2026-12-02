@@ -1,0 +1,50 @@
+# Twilight 全局配置
+# 环境变量前缀 TWILIGHT_ 可覆盖
+
+data:
+  data_dir: ./data
+  default_frequency: daily
+  exclude_st: true
+  exclude_new_days: 60
+  exclude_suspended: true
+  qlib:
+    provider_uri: ./data/qlib_data
+    region: cn
+  # 同花顺 iFinD MCP。令牌不进仓库：传输复用 ifind-finance-data skill 的 call-node.js，
+  # 密钥由该 skill 自己的 mcp_config.json 持有。
+  # 参数依据 2026-11-04 实测：get_stock_performance 应答硬截 100 行且超限静默抽样；
+  # stock_highfreq_quotes 单次 symbols/indicators 各 ≤10，且只返回当前交易日（无日期参数）。
+  ifind:
+    skill_dir: C:/Users/G/.qoder-cn/skills/ifind-finance-data
+    node_bin: node
+    # 免费用户 2/s、个人版 5/s、企业版 10/s。按最保守档配，确认权益后再上调。
+    rate_limit_per_second: 2.0
+    highfreq_max_symbols: 10
+    highfreq_interval_minutes: 60
+    request_timeout_seconds: 60
+    retry_attempts: 3
+    max_consecutive_failures: 10
+
+barra:
+  half_life: 90
+  winsorize_std: 3.0
+  industry_count: 28
+
+brokers:
+  - name: 东方财富
+    commission_rate: 0.00025
+    commission_min: 5.0
+    stamp_tax_rate: 0.0005
+    transfer_fee_rate: 0.00001
+    slippage_rate: 0.001
+  - name: 国金证券
+    commission_rate: 0.00025
+    commission_min: 5.0
+    stamp_tax_rate: 0.0005
+    transfer_fee_rate: 0.00001
+    slippage_rate: 0.001
+
+default_broker: 东方财富
+capital: 100000.0
+max_positions: 20
+log_level: INFO

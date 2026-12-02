@@ -1,0 +1,23 @@
+# 统计套利策略配置
+strategy:
+  name: stat_arb_pairs
+  frequency: daily
+  description: "配对交易统计套利策略"
+
+pair_selection:
+  method: cointegration  # cointegration / correlation / distance
+  lookback_days: 120
+  significance_level: 0.05
+  max_pairs: 10
+
+trading:
+  entry_zscore: 2.0
+  exit_zscore: 0.5
+  stop_loss_zscore: 3.5
+  holding_period_max: 20
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2025-12-31"
+  broker: 东方财富
+  capital: 100000

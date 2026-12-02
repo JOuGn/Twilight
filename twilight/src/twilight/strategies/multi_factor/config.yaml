@@ -1,0 +1,28 @@
+# 多因子选股策略配置
+strategy:
+  name: multi_factor
+  frequency: daily
+  description: "多因子打分选股策略"
+
+factors:
+  - MOM_20
+  - VOL_20
+  - LN_CAP
+
+model:
+  method: ic_weighted  # equal / ic_weighted / optimized
+  top_n: 20
+  rebalance_frequency: weekly
+
+constraints:
+  max_stock_weight: 0.10
+  max_industry_deviation: 0.10
+  max_positions: 30
+  min_positions: 10
+
+backtest:
+  start_date: "2020-01-01"
+  end_date: "2025-12-31"
+  benchmark: csi300
+  broker: 东方财富
+  capital: 100000

@@ -1,0 +1,20 @@
+[Unit]
+Description=Twilight localhost PostgreSQL bridge
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/sbin/twilight-pg-bridge-pre.sh
+EnvironmentFile=-/run/twilight-pg-bridge.env
+ExecStart=/usr/bin/python3 /usr/local/sbin/twilight-pg-bridge.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/run
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,53 @@
+# Twilight quant dashboard portal on the Tailnet VIP.
+# 授权模型：基于规则的零信任——访问控制完全由 Headscale ACL 承担
+#   (group:OPS -> twilight-dashboard:80/443)。应用层不再叠加 Basic Auth，
+#   非 OPS 成员在 Tailnet 层就取不到该路由；Streamlit 仍只绑 127.0.0.1:8501，
+#   不经 Caddy 无法从网络访问。
+https://100.64.188.1 {
+  bind 100.64.188.1
+  tls /etc/esc-web/tls/fullchain.pem /etc/esc-web/tls/key.pem
+  encode gzip
+
+  log {
+    output file /var/log/caddy/twilight-access.log
+    format filter {
+      fields {
+        request>uri regexp "\\?.*$" ""
+        request>headers>Cookie delete
+        request>headers>Authorization delete
+        resp_headers>Set-Cookie delete
+      }
+      wrap json
+    }
+  }
+
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    X-Frame-Options DENY
+  }
+
+  @wrongHost expression {http.request.host} != "100.64.188.1" && {http.request.host} != "100.64.188.1:443"
+  route {
+    handle @wrongHost {
+      respond "Forbidden" 403
+    }
+    handle {
+      reverse_proxy 127.0.0.1:8501
+    }
+  }
+}
+
+http://100.64.188.1:80 {
+  bind 100.64.188.1
+
+  @wrongHost expression {http.request.host} != "100.64.188.1" && {http.request.host} != "100.64.188.1:80"
+  route {
+    handle @wrongHost {
+      respond "Forbidden" 403
+    }
+    handle {
+      redir https://100.64.188.1{uri} 308
+    }
+  }
+}

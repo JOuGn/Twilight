@@ -1,0 +1,12 @@
+[Unit]
+Description=Twilight PG factor computation via Polars
+After=network-online.target twilight-pg-bridge.service
+Wants=twilight-pg-bridge.service
+
+[Service]
+Type=oneshot
+User=twilight
+Group=twilight
+WorkingDirectory=/opt/twilight
+EnvironmentFile=-/etc/twilight/twilight.env
+ExecStart=/opt/twilight/.venv/bin/twilight compute factors --start 2024-11-30 --end 2026-12-01 --factors VOL_YZ_20,VOL_YZ_60

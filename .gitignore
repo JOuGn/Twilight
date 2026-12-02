@@ -1,0 +1,15 @@
+# Qoder 本地状态与临时产物
+.qoder/
+.history/
+.work/
+*.canvas.tsx
+*.canvas.status.json
+
+# Python 缓存
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db

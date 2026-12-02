@@ -1,0 +1,19 @@
+{
+	email {$TWILIGHT_CADDY_EMAIL}
+}
+
+# Domain: automatic HTTPS.
+# Private Tailscale/CGNAT portal: set TWILIGHT_DASHBOARD_HOST=https://100.64.188.1
+# 授权由 Headscale ACL 承担（基于规则的零信任，仅 group:OPS），此处不做 Basic Auth。
+{$TWILIGHT_DASHBOARD_HOST} {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8501
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "same-origin"
+		X-Frame-Options "DENY"
+	}
+}
