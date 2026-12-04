@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 骨架期全局基线：数值用等宽字形，避免净值/收益率列跳动。 */
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* S2 白底令牌（与 utils/chartTheme.ts CHART_THEME 同源）：数字等宽对齐，净值/收益率列不跳动。 */
+@layer components {
+  .font-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+}
