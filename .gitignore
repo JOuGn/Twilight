@@ -1,5 +1,6 @@
-# Qoder 本地状态与临时产物
-.qoder/
+# Qoder 本地状态与临时产物（目录用 /* 而非 / 排除，否则 !.qoder/quality-gate.toml 无法生效：git 不进被排除的目录）
+.qoder/*
+!.qoder/quality-gate.toml
 .history/
 .work/
 *.canvas.tsx

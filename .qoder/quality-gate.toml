@@ -1,0 +1,85 @@
+# quality-gate profile: Twilight（M4 前端树）
+# 位置固定：<repo>/.qoder/quality-gate.toml
+# 引擎：~/.qoder-cn/scripts/quality-gate/check.ps1（用户级，不在本仓）
+#
+# 为什么 language = "generic"（不是笔误）：引擎 v1 只有 "python" 会激活 ruff/pyright/pytest/import-linter
+# 工具组，本仓是 Vue3 + Vite6 + TS strict，没有 TS 档。所以这里只跑「任何仓都成立」的通用面——
+# 密钥扫描、启动件编码、产物存在性；**类型/单测/体积预算由 npm 侧承担**（M4 验收口径）：
+#   npm run typecheck（vue-tsc --noEmit）  npm run test（vitest run）  npm run build（含 gzip 预算）
+# 12-05 实测：vitest 56/56、dist gzip 603.0 KB（预算 700 KB）、src 外链命中 0、vue-tsc 退 0。
+# 待引擎有 node/ts 档时再把 ruff→eslint、pyright→tsc 接进工具组，届时本注释随之更新。
+schema = 1
+
+[project]
+name = "Twilight-fund-web"
+language = "generic"
+source-dirs = ["web/src"]
+test-dirs = ["web/tests"]
+import-root = ""
+venv = ""
+artifact-dir = ".work/quality-gate"
+config-files = ["web/package.json", "web/vite.config.ts", "web/tsconfig.json", "web/index.html"]
+ledger = ""
+pytest-basetemp = "external"
+
+[mapping]
+enabled = false
+script = "{engine}/map_tests.py"
+max-subset-files = 40
+force-full-paths = []
+
+[tools.ruff]
+enabled = false
+
+[tools.pyright]
+enabled = false
+
+[tools.pytest]
+enabled = false
+
+[tools.import-linter]
+enabled = false
+
+[tools.uv-lock]
+enabled = false
+
+[tiers.task]
+ruff-scope = "off"
+pyright-scope = "off"
+import-smoke = false
+pytest-scope = "off"
+artifacts = true
+budget-seconds = 60
+
+[tiers.commit]
+ruff-scope = "off"
+format = "off"
+import-linter = false
+secret = true
+encoding = true
+uv-lock = false
+budget-seconds = 60
+
+[tiers.push]
+ruff-scope = "off"
+pyright-scope = "off"
+import-linter = false
+pytest-scope = "off"
+uv-lock = false
+budget-seconds = 120
+
+[tiers.audit]
+format = "off"
+ledger = false
+baseline-compare = false
+coverage = false
+exit-always-zero = true
+
+[scan]
+secret-enabled = true
+# dist/ 与 node_modules/ 由 .gitignore 排除；夹具里的样例净值/口令形态字段名走人工复核
+secret-exclude = ["web/dist", "web/node_modules"]
+secret-extensions = [".ts", ".vue", ".js", ".json", ".html", ".css", ".md", ".ps1", ".sh"]
+secret-patterns = "builtin"
+encoding-launchers = [".ps1", ".vbs", ".bat"]
+sh-crlf-report-only = true
