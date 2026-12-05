@@ -1,4 +1,6 @@
 # Qoder 本地状态与临时产物
+# 用通配而不是 `.qoder/`：git 对被整体排除的目录不再向下匹配，其下的 ! 包含规则不生效，
+# 质量门禁 profile 就永远进不了仓。
 .qoder/*
 !.qoder/quality-gate.toml
 .history/
