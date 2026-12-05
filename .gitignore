@@ -1,5 +1,6 @@
 # Qoder 本地状态与临时产物
-.qoder/
+.qoder/*
+!.qoder/quality-gate.toml
 .history/
 .work/
 *.canvas.tsx
