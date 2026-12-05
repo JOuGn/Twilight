@@ -35,5 +35,5 @@ import StockPicker from '@/components/StockPicker.vue';
 import { useSeriesStore } from '@/stores/series';
 
 const store = useSeriesStore();
-if (store.currentCode === '') void store.select('600519.SH');
+if (store.currentCode === '') void store.select('SH600066');
 </script>

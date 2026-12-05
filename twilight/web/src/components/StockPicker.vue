@@ -2,7 +2,7 @@
   <div class="flex flex-wrap items-center gap-2">
     <el-input
       v-model="code"
-      placeholder="输入代码，如 600519.SH"
+      placeholder="输入代码，如 SH600066"
       class="!w-56"
       clearable
       @keyup.enter="apply"
@@ -17,8 +17,8 @@ import { ref } from 'vue';
 import { useSeriesStore } from '@/stores/series';
 
 const store = useSeriesStore();
-const code = ref(store.currentCode || '600519.SH');
-const quick = ['600519.SH', '000001.SZ', '510300.SH'];
+const code = ref(store.currentCode || 'SH600066');
+const quick = ['SH600066', 'SH600012', 'SH600127'];
 
 function apply() {
   const c = code.value.trim().toUpperCase();
