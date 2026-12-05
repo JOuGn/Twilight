@@ -2,7 +2,7 @@
   <section class="rounded-lg border border-slate-200 bg-white p-3">
     <header class="mb-2 flex items-center justify-between">
       <h2 class="text-sm font-medium text-slate-700">净值 / 收益率</h2>
-      <span class="text-xs text-slate-400">拖动缩放联动全部图表</span>
+      <span class="text-xs text-slate-500">拖动缩放联动全部图表</span>
     </header>
     <LinkedChart :option="option" height="18rem" track-zoom />
   </section>

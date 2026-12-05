@@ -4,7 +4,7 @@
     <el-checkbox-group :model-value="store.activeFactors" @update:model-value="onChange">
       <el-checkbox v-for="k in store.factorKeys" :key="k" :value="k" :label="k" />
     </el-checkbox-group>
-    <span v-if="store.factorKeys.length === 0" class="text-xs text-slate-400">（先选股票）</span>
+    <span v-if="store.factorKeys.length === 0" class="text-xs text-slate-500">（先选股票）</span>
   </div>
 </template>
 

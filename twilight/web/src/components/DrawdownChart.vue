@@ -2,7 +2,7 @@
   <section class="rounded-lg border border-slate-200 bg-white p-3">
     <header class="mb-2 flex items-center justify-between">
       <h2 class="text-sm font-medium text-slate-700">回撤潜水图</h2>
-      <span class="text-xs text-slate-400">y 轴上限 0</span>
+      <span class="text-xs text-slate-500">y 轴上限 0</span>
     </header>
     <LinkedChart :option="option" height="12rem" />
   </section>

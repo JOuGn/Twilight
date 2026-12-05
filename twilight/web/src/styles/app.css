@@ -16,3 +16,26 @@ body {
     'Microsoft YaHei',
     sans-serif;
 }
+
+/* 对比度门禁（axe serious=0）：主色/次要文字统一到 ≥4.5:1 */
+:root {
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-5: #60a5fa;
+  --el-color-primary-light-7: #93c5fd;
+  --el-color-primary-light-8: #bfdbfe;
+  --el-color-primary-light-9: #dbeafe;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-text-color-secondary: #475569;
+}
+
+.el-button--primary {
+  --el-button-bg-color: #2563eb;
+  --el-button-border-color: #2563eb;
+  --el-button-hover-bg-color: #1d4ed8;
+  --el-button-hover-border-color: #1d4ed8;
+}
+
+.el-table th.el-table__cell {
+  color: #475569;
+}

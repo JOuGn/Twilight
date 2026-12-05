@@ -2,7 +2,7 @@
   <section class="rounded-lg border border-slate-200 bg-white p-3">
     <header class="mb-2 flex items-center justify-between">
       <h2 class="text-sm font-medium text-slate-700">窗口指标</h2>
-      <span class="text-xs text-slate-400">{{ rangeLabel }}</span>
+      <span class="text-xs text-slate-500">{{ rangeLabel }}</span>
     </header>
     <el-table :data="rows" size="small" border>
       <el-table-column prop="name" label="指标" width="140" />
